@@ -2,11 +2,13 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Portfolio game
 
-Use **Play a quick game** in the hero to open rock, paper, scissors. The first to three points wins; draws do not award points. Choose a hand by clicking, tapping, or pressing **R**, **P**, or **S**. **Esc** closes the game and preserves completed rounds. **Start over** resets the match. Motion follows the visitor's reduced-motion preference.
+On a viewport at least **1440px wide and 640px high**, the **Play** button sits in the left screen margin and a pixel hand sits in the right margin. Play slides three gesture choices in from the left and the computer's hand in from the right. Click a hand or press **1**, **2**, or **3**; each reveal automatically returns to the next round. Scores continue without a match limit and persist in the current browser tab's session. **Esc** closes the game, and **Reset score** starts fresh. Closing or resizing below the minimum cancels an unfinished round. The portfolio remains scrollable throughout; motion follows the visitor's reduced-motion preference.
 
 Run the rules and match-state checks with `npm run test:game`. The game runs entirely in the browser without an external service.
 
 ## Getting Started
+
+Mouse-wheel and trackpad scrolling use Lenis with a gentle easing tail (`lerp: 0.085`). Section links and Back to top use the same scrolling instance. Touch and nested fields keep native scrolling, and reduced-motion preferences disable the smoothing automatically.
 
 First, run the development server:
 

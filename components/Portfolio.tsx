@@ -1,46 +1,46 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 import Image from "next/image";
-import { ArrowDown, ArrowUp, ArrowUpRight, Check, Copy, GraduationCap, Moon, Sun } from "lucide-react";
-import { contactEmail, heroMedia, projects, reading, skills } from "@/lib/portfolio";
+import { ArrowUp, ArrowUpRight, Check, Copy, SquareArrowOutUpRight } from "lucide-react";
+import { contactEmail, education, experience, formatDuration, formatRange, heroMedia, linkedinUrl, projects, reading, type Timeline } from "@/lib/portfolio";
+import { githubUser, type Contributions } from "@/lib/github";
+import { ContributionGraph } from "@/components/ContributionGraph";
 import { ProjectPreview } from "@/components/ProjectPreview";
 import { MessageBox } from "@/components/MessageBox";
 import { RockPaperScissors } from "@/components/RockPaperScissors";
+import { Skills } from "@/components/Skills";
 
 function SectionHeading({ number, title, note }: { number: string; title: string; note: string }) {
   return <div className="section-heading"><h2><span className="section-number">{number} /</span>{title}</h2><span className="section-note">{note}</span></div>;
 }
 
-export function Portfolio() {
-  const [light, setLight] = useState(false);
-  const [active, setActive] = useState("about");
+function TimelineRow({ item }: { item: Timeline }) {
+  const duration = formatDuration(item);
+  return <li className="timeline-row">
+    <span className="timeline-mark" style={{ color: item.markColor }} aria-hidden="true">
+      {item.logo ? <Image src={item.logo} alt="" width={96} height={96} unoptimized /> : item.mark}
+    </span>
+    <div className="timeline-main">
+      <h3>{item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.name}<SquareArrowOutUpRight size={18} aria-label="(opens in a new tab)" /></a> : item.name}</h3>
+      <p>{item.role}</p>
+    </div>
+    <div className="timeline-dates"><span>{formatRange(item)}</span>{duration && <small>{duration}</small>}</div>
+  </li>;
+}
+
+export function Portfolio({ contributions }: { contributions: Contributions | null }) {
+  const lenis = useLenis();
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
   const emailFallback = useRef<HTMLInputElement>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    setLight(document.documentElement.dataset.theme === "light");
-    const updateAtTop = () => { if (window.scrollY < 80) setActive("about"); };
-    const observer = new IntersectionObserver(entries => {
-      if (window.scrollY < 80) { setActive("about"); return; }
-      for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
-    }, { rootMargin: "-10% 0px -55% 0px" });
-    document.querySelectorAll("#work, #about, #blogs, #contact").forEach(section => observer.observe(section));
-    window.addEventListener("scroll", updateAtTop, { passive: true });
-    return () => { observer.disconnect(); window.removeEventListener("scroll", updateAtTop); if (copyTimer.current) clearTimeout(copyTimer.current); };
-  }, []);
+  useEffect(() => () => { if (copyTimer.current) clearTimeout(copyTimer.current); }, []);
 
   useEffect(() => {
     if (copyState === "error") { emailFallback.current?.focus(); emailFallback.current?.select(); }
   }, [copyState]);
-
-  function toggleTheme() {
-    const next = !light;
-    document.documentElement.dataset.theme = next ? "light" : "dark";
-    setLight(next);
-    try { localStorage.setItem("portfolio-theme", next ? "light" : "dark"); } catch { /* Theme still works without storage. */ }
-  }
 
   async function copyEmail() {
     if (copyTimer.current) clearTimeout(copyTimer.current);
@@ -54,39 +54,28 @@ export function Portfolio() {
   }
 
   return <>
+    <RockPaperScissors />
     <a className="skip-link" href="#main">Skip to content</a>
     <div className="shell">
-      <header className="topbar">
-        <a className="wordmark" href="#" aria-label="Shubh home" onClick={() => setActive("about")}>shubh<span>.</span></a>
-        <nav aria-label="Main navigation">
-          {["About", "Work", "Blogs", "Contact"].map(item => <a key={item} href={`#${item.toLowerCase()}`} className={active === item.toLowerCase() ? "active" : ""} onClick={() => setActive(item.toLowerCase())}>{item}</a>)}
-          <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${light ? "dark" : "light"} theme`} title="Switch color theme">{light ? <Moon size={19} /> : <Sun size={20} />}</button>
-        </nav>
-      </header>
       <main id="main" tabIndex={-1}>
         <section className="hero">
           <div className="hero-copy">
-            <span className="hero-eyebrow">A WORK IN PROGRESS. JUST LIKE MY SIDE PROJECTS.</span>
-            <h1>Hey, I’m Shubh <span className="wave" role="img" aria-label="waving hand">👋</span></h1>
+            <h1>Hi, I’m Shubh <span className="wave" role="img" aria-label="waving hand">👋</span></h1>
             <p>I get curious, build something, and keep tweaking it until it feels right. Right now, I’m doing that at <a href="#experience">Habuild</a>—and with the side projects below.</p>
-            <div className="hero-meta"><span className="location"><i />Nagpur, India</span><span className="hero-aside">Probably thinking about the next thing to build.</span></div>
-            <div className="hero-actions"><a href="#work">See what I’ve been making <ArrowDown size={15} /></a><a href="#contact">Say hey <ArrowUpRight size={15} /></a><RockPaperScissors /></div>
+            <p className="hero-links"><a href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
           </div>
-          <figure className={`hero-portrait ${heroMedia.isDemo ? "is-demo" : ""}`}>
-            <div className="portrait-image">
-              {heroMedia.type === "video" ? <video src={heroMedia.src} controls muted loop playsInline preload="metadata" aria-label={heroMedia.alt} /> : <Image src={heroMedia.src} alt={heroMedia.alt} width={600} height={650} priority unoptimized={heroMedia.src.endsWith(".gif")} />}
-            </div>
-            <figcaption><span>{heroMedia.isDemo ? "DEMO" : "OFF SCREEN"}</span><span className="portrait-scribble">a little more me.</span></figcaption>
-          </figure>
+          <div className="hero-avatar">
+            {heroMedia.type === "video" ? <video src={heroMedia.src} muted loop autoPlay playsInline aria-label={heroMedia.alt} /> : <Image src={heroMedia.src} alt={heroMedia.alt} width={260} height={260} priority unoptimized />}
+          </div>
+          {contributions && <ContributionGraph data={contributions} user={githubUser} />}
         </section>
 
         <section id="about" className="about-section">
           <SectionHeading number="01" title="A little about me" note="BEHIND THE TABS" />
           <div className="about-grid">
             <div className="about-copy"><p className="about-lead">I like the part where an idea<br />finally starts working.</p><p>I work across the frontend and backend at Habuild. Some days that means getting an interface to feel right. Other days, it’s figuring out why an API has other plans.</p><p>I’m learning more about system design, experimenting with AI, and collecting plenty of “oh, that’s how it works” moments along the way.</p></div>
-            <figure className="workspace"><Image src="/workspace.jpg" width={900} height={600} sizes="(max-width: 600px) 90vw, 320px" alt="A laptop on a sunlit desk, an illustrative workspace moodboard" /><figcaption>A LITTLE WORKSPACE INSPIRATION</figcaption></figure>
+            <figure className="workspace is-portrait"><Image src="/me.jpg" width={1200} height={1600} sizes="(max-width: 600px) 90vw, 360px" alt="Shubh smiling on a beach at sunset" unoptimized /><figcaption>THAT’S ME</figcaption></figure>
           </div>
-          <div className="education-card"><span className="education-icon"><GraduationCap size={22} /></span><div><h3>B.Tech in Computer Science &amp; Engineering</h3><p>Indian Institute of Information Technology, Nagpur</p></div><span className="education-date">2022 — 2026</span></div>
         </section>
 
         <section id="work" className="work-section">
@@ -96,14 +85,13 @@ export function Portfolio() {
         </section>
 
         <section id="experience" className="experience-section">
-          <SectionHeading number="03" title="Learning on the job" note="THE CURRENT CHAPTER" />
-          <div className="experience-row"><span className="habuild-mark" aria-hidden="true">h.</span><div><h3>Software Engineering Intern · Habuild</h3><p>Working across CRM, web portals, mobile, and backend APIs.<br />Building useful things, asking questions, and learning from the team.</p></div></div>
+          <h2 className="timeline-title">Work Experience</h2>
+          <ul className="timeline">{experience.map(item => <TimelineRow key={item.name} item={item} />)}</ul>
+          <h2 className="timeline-title">Education</h2>
+          <ul className="timeline">{education.map(item => <TimelineRow key={item.name} item={item} />)}</ul>
         </section>
 
-        <section id="tools" className="skills-section">
-          <SectionHeading number="04" title="Tools I reach for" note="WHATEVER FITS THE IDEA" />
-          <div className="skills-grid">{skills.map(row => <div className="skill-group" key={row.label}><h3>{row.label}</h3><p>{row.note}</p><div className="skill-tools">{row.tools.map(tool => <span className="tech-badge" key={tool.name}><span className={`tech-mark ${tool.color}`} aria-hidden="true">{tool.mark}</span>{tool.name}</span>)}</div></div>)}</div>
-        </section>
+        <Skills />
 
         <section id="blogs" className="blogs-section">
           <SectionHeading number="05" title="Good reads, saved for later" note="THE READING SHELF" />
@@ -120,7 +108,7 @@ export function Portfolio() {
           <MessageBox />
         </section>
       </main>
-      <footer className="footer"><p>© {new Date().getFullYear()} Shubh Samaiya <span>· Always a work in progress.</span></p><button type="button" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}><ArrowUp size={17} /></button></footer>
+      <footer className="footer"><p>© {new Date().getFullYear()} Shubh Samaiya <span>· Always a work in progress.</span></p><button type="button" aria-label="Back to top" onClick={() => lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}><ArrowUp size={17} /></button></footer>
     </div>
   </>;
 }

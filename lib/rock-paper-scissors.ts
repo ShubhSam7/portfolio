@@ -1,7 +1,6 @@
 export const moves = ["rock", "paper", "scissors"] as const;
 export type Move = (typeof moves)[number];
 export type RoundResult = "win" | "loss" | "draw";
-export const winningScore = 3;
 
 export const moveDetails: Record<Move, { label: string; key: string; image: string }> = {
   rock: { label: "Rock", key: "R", image: "/game/hand-rock.webp" },
@@ -30,7 +29,7 @@ export function pickComputerMove(random: () => number = Math.random): Move {
 }
 
 export type GameState = {
-  phase: "ready" | "shaking" | "result" | "finished";
+  phase: "ready" | "shaking" | "result";
   playerScore: number;
   computerScore: number;
   rounds: number;
@@ -42,7 +41,9 @@ export type GameAction =
   | { type: "start"; player: Move; computer: Move }
   | { type: "reveal" }
   | { type: "cancel" }
-  | { type: "reset" };
+  | { type: "reset" }
+  | { type: "restore"; playerScore: number; computerScore: number }
+  | { type: "ready" };
 
 export function createGame(): GameState {
   return { phase: "ready", playerScore: 0, computerScore: 0, rounds: 0, playerMove: null, computerMove: null, result: null };
@@ -50,8 +51,10 @@ export function createGame(): GameState {
 
 export function gameReducer(state: GameState, action: GameAction): GameState {
   if (action.type === "reset") return createGame();
+  if (action.type === "restore") return { ...state, playerScore: action.playerScore, computerScore: action.computerScore };
+  if (action.type === "ready") return { ...state, phase: "ready", playerMove: null, computerMove: null, result: null };
   if (action.type === "start") {
-    if (state.phase === "shaking" || state.phase === "finished") return state;
+    if (state.phase !== "ready") return state;
     return { ...state, phase: "shaking", playerMove: action.player, computerMove: action.computer, result: null };
   }
   if (action.type === "cancel") {
@@ -64,7 +67,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     const computerScore = state.computerScore + (result === "loss" ? 1 : 0);
     return {
       ...state,
-      phase: playerScore === winningScore || computerScore === winningScore ? "finished" : "result",
+      phase: "result",
       rounds: state.rounds + 1,
       playerScore,
       computerScore,

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { createGame, explainRound, gameReducer, pickComputerMove, resolveRound, type GameState, type Move, type RoundResult } from "../lib/rock-paper-scissors";
 
 function round(state: GameState, player: Move, computer: Move) {
-  return gameReducer(gameReducer(state, { type: "start", player, computer }), { type: "reveal" });
+  return gameReducer(gameReducer(gameReducer(state, { type: "ready" }), { type: "start", player, computer }), { type: "reveal" });
 }
 
 test("all nine combinations follow rock-paper-scissors rules", () => {
@@ -31,15 +31,24 @@ test("draws count as rounds but never award points", () => {
   assert.equal(state.phase, "result");
 });
 
-test("the first player to three ends the match and further plays are ignored", () => {
-  for (const winner of ["player", "computer"] as const) {
-    let state = createGame();
-    for (let i = 0; i < 3; i++) state = round(state, winner === "player" ? "paper" : "rock", winner === "player" ? "rock" : "paper");
-    assert.equal(state.phase, "finished");
-    assert.equal(winner === "player" ? state.playerScore : state.computerScore, 3);
-    assert.equal(gameReducer(state, { type: "start", player: "scissors", computer: "paper" }), state);
-    assert.equal(gameReducer(state, { type: "reveal" }), state);
-  }
+test("continuous rounds continue beyond three points and keep both scores", () => {
+  let state = createGame();
+  for (let i = 0; i < 5; i++) state = round(state, "paper", "rock");
+  state = round(state, "rock", "paper");
+  assert.equal(state.phase, "result");
+  assert.equal(state.playerScore, 5);
+  assert.equal(state.computerScore, 1);
+  state = gameReducer(state, { type: "ready" });
+  assert.equal(state.phase, "ready");
+  assert.equal(state.playerScore, 5);
+  assert.equal(state.playerMove, null);
+});
+
+test("restoring session scores preserves them across the next round", () => {
+  let state = gameReducer(createGame(), { type: "restore", playerScore: 12, computerScore: 7 });
+  state = round(state, "paper", "rock");
+  assert.equal(state.playerScore, 13);
+  assert.equal(state.computerScore, 7);
 });
 
 test("rapid choices and duplicate reveals cannot double count a round", () => {
@@ -53,7 +62,7 @@ test("rapid choices and duplicate reveals cannot double count a round", () => {
 
 test("closing mid-reveal preserves completed scores and discards the pending round", () => {
   let state = round(createGame(), "paper", "rock");
-  state = gameReducer(state, { type: "start", player: "rock", computer: "paper" });
+  state = gameReducer(gameReducer(state, { type: "ready" }), { type: "start", player: "rock", computer: "paper" });
   state = gameReducer(state, { type: "cancel" });
   assert.equal(state.phase, "ready");
   assert.equal(state.playerScore, 1);
@@ -64,7 +73,7 @@ test("closing mid-reveal preserves completed scores and discards the pending rou
 
 test("reset clears a pending match and late reveals remain harmless", () => {
   let state = round(createGame(), "rock", "paper");
-  state = gameReducer(state, { type: "start", player: "paper", computer: "rock" });
+  state = gameReducer(gameReducer(state, { type: "ready" }), { type: "start", player: "paper", computer: "rock" });
   state = gameReducer(state, { type: "reset" });
   assert.deepEqual(state, createGame());
   assert.deepEqual(gameReducer(state, { type: "reveal" }), createGame());
