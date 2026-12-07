@@ -1,14 +1,20 @@
-import { SiFirebase, SiJavascript, SiNextdotjs, SiNodedotjs, SiPostgresql, SiReact, SiTypescript } from "react-icons/si";
+import type { CSSProperties } from "react";
+import type { IconType } from "react-icons";
+import { Braces, Brain } from "lucide-react";
+import {
+  SiAmazonsqs, SiApachecassandra, SiCplusplus, SiDocker, SiExpress, SiHuggingface, SiJavascript, SiLangchain, SiLinux,
+  SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiNumpy, SiOpenjdk, SiPandas, SiPostgresql, SiPostman, SiPrisma, SiPython,
+  SiPytorch, SiReact, SiRedis, SiScikitlearn, SiSocketdotio, SiTailwindcss, SiTensorflow, SiTypescript, SiVercel, SiZod,
+} from "react-icons/si";
 import { skills } from "@/lib/portfolio";
 
-const icons = {
-  typescript: SiTypescript,
-  javascript: SiJavascript,
-  react: SiReact,
-  next: SiNextdotjs,
-  node: SiNodedotjs,
-  postgres: SiPostgresql,
-  firebase: SiFirebase,
+const icons: Record<string, IconType> = {
+  typescript: SiTypescript, javascript: SiJavascript, python: SiPython, cpp: SiCplusplus, java: SiOpenjdk, sql: SiMysql,
+  node: SiNodedotjs, express: SiExpress, next: SiNextdotjs, react: SiReact, api: SiPostman, socket: SiSocketdotio,
+  prisma: SiPrisma, zod: SiZod, tailwind: SiTailwindcss, postgres: SiPostgresql, cassandra: SiApachecassandra,
+  mongo: SiMongodb, redis: SiRedis, sqs: SiAmazonsqs, docker: SiDocker, vercel: SiVercel, linux: SiLinux,
+  pytorch: SiPytorch, tensorflow: SiTensorflow, sklearn: SiScikitlearn, huggingface: SiHuggingface,
+  langchain: SiLangchain, llama: Brain as IconType, pandas: SiPandas, numpy: SiNumpy,
 };
 
 export function Skills() {
@@ -22,9 +28,10 @@ export function Skills() {
         <h3>{group.label}</h3>
         <ul className="skill-tools" aria-label={group.label}>
           {group.tools.map(tool => {
-            const Icon = icons[tool.icon];
-            return <li className="tech-badge" key={tool.name}>
-              <span className={`tech-mark tech-mark-${tool.icon}`} aria-hidden="true"><Icon focusable="false" /></span>
+            const Icon = tool.icon ? icons[tool.icon] ?? Braces : null;
+            const style = { "--mark": tool.color, "--mark-light": tool.light ?? tool.color } as CSSProperties;
+            return <li className={`tech-badge${Icon ? "" : " concept-badge"}`} key={tool.name}>
+              {Icon && <span className={`tech-mark tech-mark-${tool.icon}`} style={style} aria-hidden="true"><Icon focusable="false" /></span>}
               <span>{tool.name}</span>
             </li>;
           })}

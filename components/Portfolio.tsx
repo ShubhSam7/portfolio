@@ -3,13 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import Image from "next/image";
-import { ArrowUp, ArrowUpRight, Check, Copy, SquareArrowOutUpRight } from "lucide-react";
-import { contactEmail, education, experience, formatDuration, formatRange, heroMedia, linkedinUrl, projects, reading, type Timeline } from "@/lib/portfolio";
+import { ArrowUp, ArrowUpRight, Check, Copy, Download, FileText, Mail, SquareArrowOutUpRight } from "lucide-react";
+import { FaGithub, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+import { contactEmail, resumeFile, education, experience, formatDuration, formatRange, heroMedia, projects, socialLinks, reading, type Timeline } from "@/lib/portfolio";
 import { githubUser, type Contributions } from "@/lib/github";
 import { ContributionGraph } from "@/components/ContributionGraph";
 import { ProjectPreview } from "@/components/ProjectPreview";
 import { MessageBox } from "@/components/MessageBox";
 import { RockPaperScissors } from "@/components/RockPaperScissors";
+
+const socialIcons = { linkedin: FaLinkedinIn, github: FaGithub, x: FaXTwitter, instagram: FaInstagram, email: Mail };
 import { Skills } from "@/components/Skills";
 
 function SectionHeading({ number, title, note }: { number: string; title: string; note: string }) {
@@ -62,7 +65,15 @@ export function Portfolio({ contributions }: { contributions: Contributions | nu
           <div className="hero-copy">
             <h1>Hi, I’m Shubh <span className="wave" role="img" aria-label="waving hand">👋</span></h1>
             <p>I get curious, build something, and keep tweaking it until it feels right. Right now, I’m doing that at <a href="#experience">Habuild</a>—and with the side projects below.</p>
-            <p className="hero-links"><a href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+            <nav className="hero-social" aria-label="Elsewhere">
+              {socialLinks.map(link => {
+                const Icon = socialIcons[link.id];
+                const external = link.id !== "email";
+                return <a key={link.id} className="social-icon" href={link.href} aria-label={external ? `${link.label} (opens in a new tab)` : link.label} title={link.label}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}><Icon aria-hidden="true" /></a>;
+              })}
+              <a className="resume-button" href={resumeFile.href} download={resumeFile.name}><FileText size={17} aria-hidden="true" />Resume<Download size={14} aria-hidden="true" /></a>
+            </nav>
           </div>
           <div className="hero-avatar">
             {heroMedia.type === "video" ? <video src={heroMedia.src} muted loop autoPlay playsInline aria-label={heroMedia.alt} /> : <Image src={heroMedia.src} alt={heroMedia.alt} width={260} height={260} priority unoptimized />}
@@ -101,7 +112,7 @@ export function Portfolio({ contributions }: { contributions: Contributions | nu
 
         <section id="contact" className="contact-section">
           <div className="contact-intro"><span className="contact-eyebrow">NO PERFECT PITCH NEEDED</span><h2>Got a thought?<br /><em>Drop it here.</em></h2><p>A half-formed idea, something you’re stuck on, or just a hey. I’m all ears.</p>
-            <div className="contact-actions"><a href={`mailto:${contactEmail}`} className="contact-email-link">Email me directly <ArrowUpRight size={15} /></a><button className="copy-button" type="button" onClick={copyEmail}>{copyState === "copied" ? "Copied!" : "Copy email"}{copyState === "copied" ? <Check size={14} /> : <Copy size={14} />}</button></div>
+            <div className="contact-actions"><a href={`mailto:${contactEmail}`} className="contact-email-link">Email me directly <ArrowUpRight size={15} /></a><a className="copy-button" href={resumeFile.href} download={resumeFile.name}>Download resume <Download size={14} /></a><button className="copy-button" type="button" onClick={copyEmail}>{copyState === "copied" ? "Copied!" : "Copy email"}{copyState === "copied" ? <Check size={14} /> : <Copy size={14} />}</button></div>
             {copyState === "error" && <div className="email-fallback"><label htmlFor="contact-email">Copy this email address:</label><input ref={emailFallback} id="contact-email" type="text" value={contactEmail} readOnly onFocus={event => event.currentTarget.select()} /></div>}
             <span className="copy-feedback" role="status">{copyState === "error" ? "Clipboard unavailable. Select the email address to copy it." : copyState === "copied" ? "Email copied to clipboard" : ""}</span>
           </div>
