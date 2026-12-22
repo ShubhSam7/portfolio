@@ -11,36 +11,53 @@ export const heroMedia = {
   isDemo: false,
 };
 
+// The projects shown as cards, in display order; the first one is the wide card.
+// Clips are recorded from the live sites by scripts/record-demo-previews.mjs. The ?v= tag makes browsers drop an old cached clip.
 export const projects = [
+  {
+    id: "bolenglish",
+    title: "BolEnglish",
+    subtitle: "An AI tutor you talk to out loud. It keeps the conversation going, then explains your mistakes in Hinglish.",
+    href: "https://bolenglish-snowy.vercel.app/",
+    video: "/demo/bolenglish.mp4?v=1",
+    poster: "/demo/bolenglish.jpg?v=1",
+    tags: ["Voice AI", "WebRTC", "FastAPI", "Next.js"],
+  },
   {
     id: "cipher",
     title: "Cipher",
     subtitle: "Campus conversations, without the follower counts.",
     href: "https://cipher-sooty.vercel.app/",
-    destination: "Open website",
-    // Recorded from the live site; the ?v= tag makes browsers drop the old cached clip.
     video: "/demo/cipher.mp4?v=3",
     poster: "/demo/cipher.jpg?v=3",
-    tags: ["Next.js", "WebSockets", "PostgreSQL"],
+    tags: ["Next.js", "PostgreSQL", "Redis"],
   },
+  {
+    id: "ai-travel-agent",
+    title: "AI Travel Agent",
+    subtitle: "Say where in India you want to go. It works out routes, stays and weather.",
+    href: "https://tripplanner-sand-six.vercel.app/",
+    video: "/demo/ai-travel-agent.mp4?v=1",
+    poster: "/demo/ai-travel-agent.jpg?v=1",
+    tags: ["LangGraph", "MCP", "FastAPI"],
+  },
+];
+
+// Listed as text rows behind the "Show more projects" button.
+export const moreProjects: { id: string; title: string; description: string; href: string; code?: string; tags: string[] }[] = [
   {
     id: "second-brain",
     title: "Second Brain",
-    subtitle: "For all those “I know I saved this somewhere” moments.",
+    description: "For all those “I know I saved this somewhere” moments. Save links and notes in one place, then find them by meaning instead of exact words, with AI summaries along the way.",
     href: "https://second-brain-frontend-rose.vercel.app/",
-    destination: "Open website",
-    video: "/demo/second-brain.mp4?v=3",
-    poster: "/demo/second-brain.jpg?v=3",
-    tags: ["AI", "Embeddings", "Knowledge graph"],
+    code: "https://github.com/ShubhSam7/second-brain",
+    tags: ["AI", "Embeddings", "TypeScript"],
   },
   {
     id: "visitor-management",
     title: "Visitor Management",
-    subtitle: "A simpler hello at the campus gate.",
+    description: "A simpler hello at the campus gate. Visitors get QR passes, entries are logged with photos, and professors approve meetings before anyone walks in.",
     href: "https://vms-tau-gray.vercel.app/",
-    destination: "Open website",
-    video: "/demo/visitor-management.mp4?v=3",
-    poster: "/demo/visitor-management.jpg?v=3",
     tags: ["React", "QR passes", "Campus tools"],
   },
 ];

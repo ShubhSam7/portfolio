@@ -5,10 +5,10 @@ import { useLenis } from "lenis/react";
 import Image from "next/image";
 import { ArrowUp, ArrowUpRight, Check, Copy, Download, FileText, Mail, SquareArrowOutUpRight } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
-import { contactEmail, resumeFile, education, experience, formatDuration, formatRange, heroMedia, projects, socialLinks, reading, type Timeline } from "@/lib/portfolio";
+import { contactEmail, resumeFile, education, experience, formatDuration, formatRange, heroMedia, socialLinks, reading, type Timeline } from "@/lib/portfolio";
 import { githubUser, type Contributions } from "@/lib/github";
 import { ContributionGraph } from "@/components/ContributionGraph";
-import { ProjectPreview } from "@/components/ProjectPreview";
+import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { MessageBox } from "@/components/MessageBox";
 import { RockPaperScissors } from "@/components/RockPaperScissors";
 
@@ -91,8 +91,8 @@ export function Portfolio({ contributions }: { contributions: Contributions | nu
 
         <section id="work" className="work-section">
           <SectionHeading number="02" title="Things I’ve been making" note="A FEW SIDE QUESTS ↙" />
-          <p className="section-intro">A few ideas that made it out of my notes app. Preview a little, then take a look around.</p>
-          <div className="project-grid">{projects.map((project, index) => <ProjectPreview key={project.id} project={project} featured={index === 0} />)}</div>
+          <p className="section-intro">A few ideas that made it out of my notes app. Play a quick preview, or try the real thing right here.</p>
+          <ProjectShowcase />
         </section>
 
         <section id="experience" className="experience-section">

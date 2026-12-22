@@ -1,6 +1,6 @@
 // Records the project preview clips from the live sites, as a visitor sees them.
 // Needs Google Chrome, ffmpeg, and playwright-core (npm i -D playwright-core, or install it somewhere and set NODE_PATH).
-// Run: node scripts/record-demo-previews.mjs [cipher|second-brain|visitor-management]
+// Run: node scripts/record-demo-previews.mjs [bolenglish|cipher|ai-travel-agent|second-brain|visitor-management]
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -14,8 +14,17 @@ const FPS = 30;
 const VIEWPORT = { width: 1440, height: 900 };
 const OUTPUT = { width: 1280, height: 800 };
 
-// Each step: hold (seconds still), or scroll to a section/offset over a duration.
+// Each step: hold (seconds still), scroll by an offset over a duration, type into a field, or click something.
+// `scroller` names the element that scrolls when it isn't the page itself.
 const sites = [
+  {
+    id: 'bolenglish', url: 'https://bolenglish-snowy.vercel.app/', scroller: '.scroll-quiet',
+    steps: [{ hold: 2 }, { scrollBy: 850, duration: 2.2 }, { click: 'button:has-text("live demo")' }, { hold: 5 }, { scrollBy: 780, duration: 2.2 }, { hold: 1.2 }, { scrollBy: 700, duration: 2.2 }, { hold: 1.2 }],
+  },
+  {
+    id: 'ai-travel-agent', url: 'https://tripplanner-sand-six.vercel.app/',
+    steps: [{ hold: 1.2 }, { type: 'input[aria-label^="Where do you want"]', text: 'Snowy villages in Spiti' }, { hold: 1 }, { scrollBy: 817, duration: 2.6 }, { hold: 2 }],
+  },
   {
     id: 'cipher', url: 'https://cipher-sooty.vercel.app/',
     steps: [{ hold: 1.6 }, { scrollBy: 700, duration: 2.2 }, { hold: 1.2 }, { scrollBy: 800, duration: 2.2 }, { hold: 1.2 }, { scrollBy: 900, duration: 2.4 }, { hold: 1.2 }],
@@ -41,7 +50,10 @@ for (const site of sites.filter(s => !only || s.id === only)) {
   // Let entrance animations and lazy images settle, then pre-scroll once so lazy content loads.
   await page.waitForTimeout(1500);
   const total = site.steps.reduce((sum, s) => sum + (s.scrollBy ?? 0), 0);
-  await page.evaluate(async y => { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 800)); window.scrollTo(0, 0); }, total);
+  const scrollTo = y => page.evaluate(([y, selector]) => (selector ? document.querySelector(selector) : window).scrollTo(0, y), [y, site.scroller]);
+  await scrollTo(total);
+  await page.waitForTimeout(800);
+  await scrollTo(0);
   await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
   await page.waitForTimeout(1200);
 
@@ -64,7 +76,7 @@ for (const site of sites.filter(s => !only || s.id === only)) {
       const from = y, n = Math.round(step.duration * FPS);
       for (let i = 1; i <= n; i++) {
         y = from + step.scrollBy * ease(i / n);
-        await page.evaluate(v => window.scrollTo(0, v), y);
+        await scrollTo(y);
         await frame();
       }
     } else if (step.type) {
@@ -72,10 +84,11 @@ for (const site of sites.filter(s => !only || s.id === only)) {
       await box.click();
       for (const ch of step.text) { await box.press(ch === ' ' ? 'Space' : ch); await frame(); await frame(); await frame(); }
     }
+    else if (step.click) await page.locator(step.click).first().click();
     if (first) {
-      await page.evaluate(() => window.scrollTo(0, 0));
+      await scrollTo(0);
       await page.screenshot({ path: `${directory}${site.id}.jpg`, type: 'jpeg', quality: 86 });
-      await page.evaluate(v => window.scrollTo(0, v), y);
+      await scrollTo(y);
       first = false;
     }
   }
