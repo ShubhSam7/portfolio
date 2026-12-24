@@ -5,10 +5,11 @@ import { useLenis } from "lenis/react";
 import Image from "next/image";
 import { ArrowUp, ArrowUpRight, Check, Copy, Download, FileText, Mail, SquareArrowOutUpRight } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
-import { contactEmail, resumeFile, education, experience, formatDuration, formatRange, heroMedia, socialLinks, reading, type Timeline } from "@/lib/portfolio";
+import { contactEmail, resumeFile, education, experience, formatDuration, formatRange, heroMedia, socialLinks, type Timeline } from "@/lib/portfolio";
 import { githubUser, type Contributions } from "@/lib/github";
 import { ContributionGraph } from "@/components/ContributionGraph";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
+import { ResearchPapers } from "@/components/ResearchPapers";
 import { MessageBox } from "@/components/MessageBox";
 import { RockPaperScissors } from "@/components/RockPaperScissors";
 
@@ -104,10 +105,10 @@ export function Portfolio({ contributions }: { contributions: Contributions | nu
 
         <Skills />
 
-        <section id="blogs" className="blogs-section">
-          <SectionHeading number="05" title="Good reads, saved for later" note="THE READING SHELF" />
-          <p className="reading-intro">A few corners of the internet worth getting lost in.</p>
-          <div className="reading-list">{reading.map(item => <a className="reading-link" href={item.url} key={item.name} target="_blank" rel="noopener noreferrer"><span className={`reading-monogram ${item.color}`}>{item.initials}</span><div className="reading-copy"><h3>{item.name}<span>{item.domain}</span></h3><p>{item.description}</p><span className="reading-category">{item.category}</span></div><ArrowUpRight size={20} /></a>)}</div>
+        <section id="research" className="research-section">
+          <SectionHeading number="05" title="Research papers" note="CO-AUTHORED AT IIIT NAGPUR" />
+          <p className="research-intro">Two papers I worked on with my team. Click one to flip through it here.</p>
+          <ResearchPapers />
         </section>
 
         <section id="contact" className="contact-section">

@@ -89,7 +89,7 @@ export type Timeline = {
 };
 
 export const experience: Timeline[] = [
-  { name: "Habuild", role: "Backend Developer Intern", url: "https://habuild.in", mark: "h.", markColor: "#4d4cdb", logo: "/logos/habuild-mark.png", start: "2026-06" },
+  { name: "Habuild", role: "Backend Developer Intern", url: "https://habuild.in", mark: "h.", markColor: "#4d4cdb", logo: "/logos/habuild-mark.png", start: "2026-06", end: "2026-12" },
 ];
 
 export const education: Timeline[] = [
@@ -171,10 +171,26 @@ export const skills: SkillGroup[] = [
   ] },
 ];
 
-export const reading = [
-  { initials: "jv.", name: "Julia Evans", domain: "jvns.ca", url: "https://jvns.ca/", description: "Linux, networking, Git, and clear explanations of how computers work.", category: "SYSTEMS & FUNDAMENTALS", color: "violet" },
-  { initials: "dl.", name: "Dan Luu", domain: "danluu.com", url: "https://danluu.com/", description: "Performance, engineering tradeoffs, and a closer look at the evidence.", category: "PERFORMANCE & ENGINEERING", color: "amber" },
-  { initials: "mk.", name: "Martin Kleppmann", domain: "martin.kleppmann.com", url: "https://martin.kleppmann.com/", description: "Distributed systems, databases, and the ideas behind reliable software.", category: "DATABASES & DISTRIBUTED SYSTEMS", color: "green" },
+// PDFs live in /public/papers, next to one image per page (<id>-1.webp, <id>-2.webp, ...) and a small <id>-cover.webp.
+export const papers = [
+  {
+    id: "leukodiff",
+    title: "Leukemia Detection Using LeukoDiff",
+    topic: "Medical imaging",
+    pages: 7,
+    authors: "Snehal B. Shinde, Akhilendra Pratap Singh, Mohammad Danish Ahmad, Shubh Samaiya",
+    description: "Labelled blood-cell images are scarce and uneven, which makes leukemia hard for a model to learn. We used a latent diffusion model to generate extra training images, then classified cells with EfficientNetV2-S and a Vision Transformer working together. It reached 95.78% accuracy and 98.17% recall on the public C-NMC dataset.",
+    tags: ["Diffusion models", "Vision Transformer", "EfficientNetV2"],
+  },
+  {
+    id: "precipitation-u-t-gan",
+    title: "Precipitation Image Forecasting using U-T-GAN",
+    topic: "Weather forecasting",
+    pages: 6,
+    authors: "Varsha Kushwah, Shreeyans Arora, Mohammad Danish Ahmad, Shubh Samaiya, Rituraj Negi",
+    description: "Can a model draw the next rainfall maps for India from the last four? We combined an attention U-Net, a transformer and a GAN, and trained them on India Meteorological Department data. It’s an early baseline: heavy rain is rare in the data, so the amounts are still well off, and the paper digs into why.",
+    tags: ["U-Net", "Transformer", "GAN"],
+  },
 ];
 
 export function composeContactDraft(name: string, email: string, message: string) {
