@@ -26,8 +26,8 @@ export function ProjectShowcase() {
         <p>{project.description}</p>
         <div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
         <div className="more-links">
-          {project.href && <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${project.title} website (opens in a new tab)`}>Open website <ArrowUpRight size={14} /></a>}
-          {project.code && <a href={project.code} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} code on GitHub (opens in a new tab)`}><FaGithub size={14} /> {project.href ? "Code" : "View on GitHub"}</a>}
+          <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${project.title} website (opens in a new tab)`}>Open website <ArrowUpRight size={14} /></a>
+          {project.code && <a href={project.code} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} code on GitHub (opens in a new tab)`}><FaGithub size={14} /> Code</a>}
         </div>
       </li>)}</ul>
     </div>

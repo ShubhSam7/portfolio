@@ -43,15 +43,8 @@ export const projects = [
   },
 ];
 
-// Listed as text rows behind the "Show more projects" button. Leave out `href` when there is no live site.
-export const moreProjects: { id: string; title: string; description: string; href?: string; code?: string; tags: string[] }[] = [
-  {
-    id: "leukemia-classification",
-    title: "Leukemia Classification",
-    description: "Spots leukemia in microscope images of single blood cells. Healthy cells were under-represented in the data, so a latent diffusion model draws extra ones, then EfficientNetV2 and a Vision Transformer classify each cell together.",
-    code: "https://github.com/ShubhSam7/Leukemia-Classification",
-    tags: ["PyTorch", "Latent diffusion", "Vision Transformer"],
-  },
+// Listed as text rows behind the "Show more projects" button.
+export const moreProjects: { id: string; title: string; description: string; href: string; code?: string; tags: string[] }[] = [
   {
     id: "second-brain",
     title: "Second Brain",
@@ -183,12 +176,14 @@ export const skills: SkillGroup[] = [
 ];
 
 // PDFs live in /public/papers, next to one image per page (<id>-1.webp, <id>-2.webp, ...) and a small <id>-cover.webp.
+// Add `code` when the paper has a public repo.
 export const papers = [
   {
     id: "leukodiff",
     title: "Leukemia Detection Using LeukoDiff",
     topic: "Medical imaging",
     pages: 7,
+    code: "https://github.com/ShubhSam7/Leukemia-Classification",
     authors: "Snehal B. Shinde, Akhilendra Pratap Singh, Mohammad Danish Ahmad, Shubh Samaiya",
     description: "Labelled blood-cell images are scarce and uneven, which makes leukemia hard for a model to learn. We used a latent diffusion model to generate extra training images, then classified cells with EfficientNetV2-S and a Vision Transformer working together. It reached 95.78% accuracy and 98.17% recall on the public C-NMC dataset.",
     tags: ["Diffusion models", "Vision Transformer", "EfficientNetV2"],

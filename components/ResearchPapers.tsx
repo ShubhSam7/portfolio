@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, ChevronDown, Download } from "lucide-react";
+import { FaGithub } from "react-icons/fa6";
 import { papers } from "@/lib/portfolio";
 
 export function ResearchPapers() {
@@ -30,6 +31,7 @@ export function ResearchPapers() {
           <div className="more-links">
             <a href={pdf} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${paper.title} PDF in a new tab`}>Open PDF <ArrowUpRight size={14} /></a>
             <a href={pdf} download aria-label={`Download the ${paper.title} PDF`}>Download <Download size={14} /></a>
+            {paper.code && <a href={paper.code} target="_blank" rel="noopener noreferrer" aria-label={`${paper.title} code on GitHub (opens in a new tab)`}><FaGithub size={14} /> Code</a>}
           </div>
         </>}
       </div>
