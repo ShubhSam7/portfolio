@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import type { IconType } from "react-icons";
-import { Braces, Brain } from "lucide-react";
+import { Braces, Brain, Plug } from "lucide-react";
 import {
-  SiAmazonsqs, SiApachecassandra, SiCplusplus, SiDocker, SiExpress, SiHuggingface, SiJavascript, SiLangchain, SiLinux,
+  SiAmazonsqs, SiApachecassandra, SiCplusplus, SiDocker, SiExpress, SiFastapi, SiGithubactions, SiHuggingface, SiJavascript, SiLangchain, SiLinux,
   SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiNumpy, SiOpenjdk, SiPandas, SiPostgresql, SiPostman, SiPrisma, SiPython,
   SiPytorch, SiReact, SiRedis, SiScikitlearn, SiSocketdotio, SiTailwindcss, SiTensorflow, SiTypescript, SiVercel, SiZod,
 } from "react-icons/si";
@@ -10,11 +10,11 @@ import { skills } from "@/lib/portfolio";
 
 const icons: Record<string, IconType> = {
   typescript: SiTypescript, javascript: SiJavascript, python: SiPython, cpp: SiCplusplus, java: SiOpenjdk, sql: SiMysql,
-  node: SiNodedotjs, express: SiExpress, next: SiNextdotjs, react: SiReact, api: SiPostman, socket: SiSocketdotio,
+  node: SiNodedotjs, express: SiExpress, fastapi: SiFastapi, next: SiNextdotjs, react: SiReact, api: SiPostman, socket: SiSocketdotio,
   prisma: SiPrisma, zod: SiZod, tailwind: SiTailwindcss, postgres: SiPostgresql, cassandra: SiApachecassandra,
-  mongo: SiMongodb, redis: SiRedis, sqs: SiAmazonsqs, docker: SiDocker, vercel: SiVercel, linux: SiLinux,
+  mongo: SiMongodb, redis: SiRedis, sqs: SiAmazonsqs, docker: SiDocker, actions: SiGithubactions, vercel: SiVercel, linux: SiLinux,
   pytorch: SiPytorch, tensorflow: SiTensorflow, sklearn: SiScikitlearn, huggingface: SiHuggingface,
-  langchain: SiLangchain, llama: Brain as IconType, pandas: SiPandas, numpy: SiNumpy,
+  langchain: SiLangchain, llama: Brain as IconType, mcp: Plug as IconType, pandas: SiPandas, numpy: SiNumpy,
 };
 
 export function Skills() {

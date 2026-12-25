@@ -43,8 +43,15 @@ export const projects = [
   },
 ];
 
-// Listed as text rows behind the "Show more projects" button.
-export const moreProjects: { id: string; title: string; description: string; href: string; code?: string; tags: string[] }[] = [
+// Listed as text rows behind the "Show more projects" button. Leave out `href` when there is no live site.
+export const moreProjects: { id: string; title: string; description: string; href?: string; code?: string; tags: string[] }[] = [
+  {
+    id: "leukemia-classification",
+    title: "Leukemia Classification",
+    description: "Spots leukemia in microscope images of single blood cells. Healthy cells were under-represented in the data, so a latent diffusion model draws extra ones, then EfficientNetV2 and a Vision Transformer classify each cell together.",
+    code: "https://github.com/ShubhSam7/Leukemia-Classification",
+    tags: ["PyTorch", "Latent diffusion", "Vision Transformer"],
+  },
   {
     id: "second-brain",
     title: "Second Brain",
@@ -137,6 +144,7 @@ export const skills: SkillGroup[] = [
   { id: "backend", label: "backend & web", tools: [
     { name: "Node.js", icon: "node", color: "#6eaf50" },
     { name: "Express.js", icon: "express" },
+    { name: "FastAPI", icon: "fastapi", color: "#1fb8a6", light: "#009688" },
     { name: "Next.js", icon: "next" },
     { name: "React", icon: "react", color: "#61dafb", light: "#087fa3" },
     { name: "REST APIs", icon: "api", color: "#ff6c37" },
@@ -152,6 +160,7 @@ export const skills: SkillGroup[] = [
     { name: "Redis", icon: "redis", color: "#ff4438" },
     { name: "AWS SQS", icon: "sqs", color: "#ff9900", light: "#d97f00" },
     { name: "Docker", icon: "docker", color: "#2496ed" },
+    { name: "GitHub Actions", icon: "actions", color: "#2088ff" },
     { name: "Vercel", icon: "vercel" },
     { name: "Linux", icon: "linux", color: "#fcc624", light: "#b58b00" },
   ] },
@@ -161,7 +170,9 @@ export const skills: SkillGroup[] = [
     { name: "Scikit-learn", icon: "sklearn", color: "#f7931e" },
     { name: "Transformers", icon: "huggingface", color: "#ffd21e", light: "#d4a800" },
     { name: "LangChain", icon: "langchain", color: "#3ecf8e", light: "#1c7c54" },
+    { name: "LangGraph", icon: "langchain", color: "#3ecf8e", light: "#1c7c54" },
     { name: "LlamaIndex", icon: "llama", color: "#a78bfa", light: "#7c3aed" },
+    { name: "MCP", icon: "mcp" },
     { name: "Pandas", icon: "pandas", color: "#a99cf0", light: "#150458" },
     { name: "NumPy", icon: "numpy", color: "#4dabcf", light: "#013243" },
   ] },
