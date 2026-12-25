@@ -210,7 +210,7 @@ export const Hero = () => {
             <a href="https://x.com/jainnwin" target="_blank" rel="noopener noreferrer">
               <Twitter className="w-6 h-6 hover:text-white transition-colors cursor-pointer" />
             </a>
-            <a href="https://www.linkedin.com/in/shubh-samaiya-9a3aa527b/" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.linkedin.com/in/shubhsamaiya" target="_blank" rel="noopener noreferrer">
               <Linkedin className="w-6 h-6 hover:text-white transition-colors cursor-pointer" />
             </a>
           </motion.div>

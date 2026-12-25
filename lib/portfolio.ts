@@ -64,7 +64,7 @@ export const moreProjects: { id: string; title: string; description: string; hre
 
 export type Project = (typeof projects)[number];
 
-export const linkedinUrl = "https://www.linkedin.com/in/shubh-samaiya-9a3aa527b/";
+export const linkedinUrl = "https://www.linkedin.com/in/shubhsamaiya";
 
 // The icon row under the hero intro, in display order.
 export const socialLinks = [

@@ -14,7 +14,7 @@ const footerData = {
   ],
   connect: [
     { label: "GitHub", href: "https://github.com/ShubhSam7", icon: Github },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/shubh-samaiya-9a3aa527b/", icon: Linkedin },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/shubhsamaiya", icon: Linkedin },
     { label: "Twitter", href: "https://x.com/jainnwin", icon: Twitter },
     { label: "Email", href: "mailto:shubhsamaiya7@gmail.com", icon: Mail },
   ],
